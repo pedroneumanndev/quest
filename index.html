@@ -1,0 +1,648 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pascoa Solidaria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f3f1;
+      --text: #2f1f16;
+      --muted: #7f6b5f;
+      --muted-soft: #a59388;
+      --primary: #b56a2d;
+      --primary-strong: #9f5c25;
+      --accent: #e9b56a;
+      --card: #fbf9f6;
+      --border: #e0d5cb;
+      --secondary: #efe7df;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      min-height: 100%;
+      font-family: "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    .app {
+      min-height: 100vh;
+      min-height: 100dvh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bg-deco,
+    .bg-deco::before,
+    .bg-deco::after {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      content: "";
+    }
+
+    .bg-deco {
+      inset: 0;
+      z-index: 0;
+    }
+
+    .bg-deco::before {
+      width: 380px;
+      height: 380px;
+      right: -190px;
+      top: -100px;
+      background: rgba(181, 106, 45, 0.05);
+    }
+
+    .bg-deco::after {
+      width: 320px;
+      height: 320px;
+      left: -170px;
+      bottom: -120px;
+      background: rgba(233, 181, 106, 0.08);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 760px);
+      margin: 0 auto;
+      padding: 24px 18px 36px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      align-content: start;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .welcome,
+    .thanks {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .icon-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      margin: 0 auto 26px;
+      background: linear-gradient(135deg, rgba(181, 106, 45, 0.18), rgba(233, 181, 106, 0.26));
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      font-size: 52px;
+      animation: floatY 2.8s ease-in-out infinite;
+    }
+
+    .icon-dot {
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      background: rgba(181, 106, 45, 0.12);
+      color: var(--primary);
+    }
+
+    .icon-dot.top {
+      left: -10px;
+      top: -8px;
+    }
+
+    .icon-dot.bottom {
+      right: -16px;
+      bottom: -8px;
+    }
+
+    .title {
+      margin: 0 0 14px;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(36px, 7vw, 56px);
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .title .primary {
+      color: var(--primary);
+    }
+
+    .lead {
+      margin: 0 auto 10px;
+      max-width: 520px;
+      color: var(--muted);
+      font-size: clamp(18px, 3.6vw, 24px);
+      line-height: 1.55;
+    }
+
+    .sublead {
+      margin: 0 auto 28px;
+      max-width: 420px;
+      color: var(--muted-soft);
+      font-size: clamp(13px, 2.5vw, 15px);
+      line-height: 1.45;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 16px;
+      font-family: "Inter", sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 56px;
+      padding: 0 26px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 18px;
+      box-shadow: 0 10px 20px rgba(181, 106, 45, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      background: #d7cec6;
+      color: #958478;
+      box-shadow: none;
+      transform: none;
+      cursor: not-allowed;
+    }
+
+    .survey {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .survey-progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .survey-progress-head span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .survey-progress-head .percent {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .survey-progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #ede5dd;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .survey-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: inherit;
+      transition: width 0.25s ease;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .step-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #e6ddd5;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+    }
+
+    .step-line {
+      height: 1px;
+      background: #dacdc2;
+      flex: 1;
+    }
+
+    .question {
+      margin: 0 0 22px;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(34px, 6.4vw, 56px);
+      line-height: 1.13;
+      letter-spacing: -0.01em;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .option {
+      width: 100%;
+      border: 2px solid #d8ccc2;
+      border-radius: 16px;
+      background: #f8f5f2;
+      color: #8a7568;
+      text-align: left;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: clamp(17px, 3.5vw, 31px);
+      font-weight: 500;
+      transition: 0.2s ease;
+      cursor: pointer;
+    }
+
+    .option:hover {
+      border-color: #c89a72;
+      color: #6f5648;
+    }
+
+    .option.selected {
+      border-color: var(--primary);
+      color: var(--text);
+      background: #f9f4ef;
+    }
+
+    .option-marker {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #ccbdb1;
+      color: transparent;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex: 0 0 auto;
+      transition: 0.2s ease;
+    }
+
+    .option.selected .option-marker {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .survey-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-ghost {
+      border: 0;
+      background: transparent;
+      color: #b3a295;
+      font-size: clamp(19px, 3.4vw, 24px);
+      font-weight: 600;
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    .btn-ghost:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-next {
+      min-width: 138px;
+      min-height: 46px;
+      padding: 0 20px;
+      font-size: clamp(19px, 3.4vw, 24px);
+    }
+
+    .thanks .title {
+      margin-top: 4px;
+    }
+
+    .thanks-note {
+      margin: 24px auto 0;
+      max-width: 520px;
+      border: 1px solid #e3d2c3;
+      border-radius: 16px;
+      background: rgba(255, 250, 245, 0.6);
+      color: var(--primary);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: clamp(18px, 3.4vw, 28px);
+      font-weight: 500;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        width: 100%;
+        padding: 34px 16px 26px;
+      }
+
+      .welcome {
+        display: none !important;
+      }
+
+      .survey {
+        max-width: 100%;
+      }
+
+      .survey-progress-head {
+        margin-bottom: 8px;
+      }
+
+      .survey-progress-head span {
+        font-size: 12px;
+      }
+
+      .survey-progress-track {
+        height: 8px;
+        margin-bottom: 26px;
+      }
+
+      .step-head {
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .step-badge {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        font-size: 17px;
+      }
+
+      .question {
+        margin-bottom: 24px;
+        font-size: 24px;
+        line-height: 1.22;
+      }
+
+      .options {
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      .option {
+        border-radius: 20px;
+        padding: 14px 16px;
+        gap: 12px;
+        font-size: 18px;
+      }
+
+      .option-marker {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+      }
+
+      .btn-ghost {
+        font-size: 17px;
+      }
+
+      .btn-next {
+        min-width: 136px;
+        min-height: 46px;
+        border-radius: 16px;
+        font-size: 17px;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="bg-deco"></div>
+
+    <div class="container">
+      <section class="screen welcome" id="welcomeScreen">
+        <div class="icon-wrap">
+          <span>🎉</span>
+          <div class="icon-dot top">✦</div>
+          <div class="icon-dot bottom">♡</div>
+        </div>
+        <h1 class="title">Pascoa<br /><span class="primary">Solidaria</span></h1>
+        <p class="lead">Ajude-nos a entender melhor suas necessidades e participe da nossa campanha solidaria.</p>
+        <p class="sublead">Sao apenas 10 perguntas rapidas. Leva menos de 2 minutos.</p>
+        <button class="btn btn-primary" id="startBtn" type="button">Comecar Pesquisa <span aria-hidden="true">→</span></button>
+      </section>
+
+      <section class="screen survey active" id="surveyScreen" aria-label="Questionario da campanha">
+        <div class="survey-progress-head">
+          <span id="progressLabel">Pergunta 1 de 10</span>
+          <span class="percent" id="progressPercent">10%</span>
+        </div>
+        <div class="survey-progress-track" aria-hidden="true">
+          <div class="survey-progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="step-head">
+          <div class="step-badge" id="stepBadge">1</div>
+          <div class="step-line"></div>
+        </div>
+
+        <h2 class="question" id="questionText"></h2>
+
+        <div class="options" id="optionsWrap"></div>
+
+        <div class="survey-actions">
+          <button class="btn-ghost" id="backBtn" type="button">← Voltar</button>
+          <button class="btn btn-primary btn-next" id="nextBtn" type="button" disabled>Proxima →</button>
+        </div>
+      </section>
+
+      <section class="screen thanks" id="thanksScreen">
+        <div class="icon-wrap">
+          <span>🎉</span>
+          <div class="icon-dot top">✦</div>
+          <div class="icon-dot bottom">♡</div>
+        </div>
+        <h2 class="title">Muito Obrigado!</h2>
+        <p class="lead">Suas respostas foram registradas com sucesso.</p>
+        <p class="lead" style="font-size: clamp(16px, 3.1vw, 22px); color: var(--muted-soft); max-width: 520px;">Sua participacao nos ajuda a tornar a Pascoa mais especial para todos. Entraremos em contato caso voce seja selecionado!</p>
+        <div class="thanks-note"><span>♡</span><span>Pascoa Solidaria - Juntos por um mundo melhor</span></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var screens = {
+        welcome: document.getElementById("welcomeScreen"),
+        survey: document.getElementById("surveyScreen"),
+        thanks: document.getElementById("thanksScreen")
+      };
+
+      var startBtn = document.getElementById("startBtn");
+      var backBtn = document.getElementById("backBtn");
+      var nextBtn = document.getElementById("nextBtn");
+
+      var progressLabel = document.getElementById("progressLabel");
+      var progressPercent = document.getElementById("progressPercent");
+      var progressFill = document.getElementById("progressFill");
+      var stepBadge = document.getElementById("stepBadge");
+      var questionText = document.getElementById("questionText");
+      var optionsWrap = document.getElementById("optionsWrap");
+
+      var questions = [
+        { key: "faixa_renda", question: "Qual e a sua faixa de renda mensal familiar?", options: ["Ate 1 salario minimo", "Entre 1 e 2 salarios minimos", "Entre 2 e 4 salarios minimos", "Acima de 4 salarios minimos"] },
+        { key: "pessoas_residencia", question: "Quantas pessoas vivem atualmente na sua residencia?", options: ["Moro sozinho(a)", "2 pessoas", "3 a 4 pessoas", "5 ou mais pessoas"] },
+        { key: "frequencia_compra", question: "Com que frequencia voce costuma comprar chocolates ou produtos de Pascoa?", options: ["Todos os anos", "Apenas em algumas Pascoas", "Raramente", "Quase nunca"] },
+        { key: "opiniao_preco", question: "Na sua opiniao, o preco dos ovos de Pascoa atualmente e:", options: ["Muito acessivel", "Razoavel", "Alto", "Muito alto"] },
+        { key: "participaria_campanha", question: "Caso tivesse acesso a condicoes especiais, voce participaria de campanhas de Pascoa com precos mais acessiveis?", options: ["Sim", "Talvez", "Nao"] },
+        { key: "comprou_cacau_show", question: "Voce ja comprou produtos da Cacau Show anteriormente?", options: ["Sim, frequentemente", "Sim, algumas vezes", "Ja ouvi falar, mas nunca comprei", "Nao conheco a marca"] },
+        { key: "fator_decisao", question: "Qual desses fatores mais influencia sua decisao ao comprar chocolate?", options: ["Preco", "Qualidade do produto", "Marca", "Indicacao de outras pessoas"] },
+        { key: "campanhas_solidarias", question: "Voce acredita que campanhas solidarias de grandes marcas podem ajudar mais pessoas a participarem de datas especiais como a Pascoa?", options: ["Sim, com certeza", "Sim, em parte", "Talvez", "Nao"] },
+        { key: "compartilhar_experiencia", question: "Se selecionado para a campanha Pascoa Solidaria, voce estaria disposto a compartilhar sua experiencia com outras pessoas?", options: ["Sim", "Talvez", "Nao"] },
+        { key: "como_soube", question: "Como voce ficou sabendo da campanha Pascoa Solidaria?", options: ["Redes sociais", "Indicacao de amigos", "Anuncio na internet", "Outros"] }
+      ];
+
+      var currentIndex = 0;
+      var answers = {};
+
+      function setScreen(name) {
+        Object.keys(screens).forEach(function (key) {
+          screens[key].classList.toggle("active", key === name);
+        });
+      }
+
+      function getProgressPercent(index) {
+        return Math.round(((index + 1) / questions.length) * 100);
+      }
+
+      function renderQuestion() {
+        var item = questions[currentIndex];
+        var selected = answers[item.key] || "";
+        var percent = getProgressPercent(currentIndex);
+
+        progressLabel.textContent = "Pergunta " + (currentIndex + 1) + " de " + questions.length;
+        progressPercent.textContent = percent + "%";
+        progressFill.style.width = percent + "%";
+        stepBadge.textContent = String(currentIndex + 1);
+        questionText.textContent = item.question;
+
+        backBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = !selected;
+        nextBtn.innerHTML = currentIndex === questions.length - 1 ? "Enviar ✓" : "Proxima →";
+
+        optionsWrap.innerHTML = "";
+
+        item.options.forEach(function (optionText) {
+          var optionBtn = document.createElement("button");
+          optionBtn.type = "button";
+          optionBtn.className = "option" + (selected === optionText ? " selected" : "");
+
+          var marker = document.createElement("span");
+          marker.className = "option-marker";
+          marker.textContent = "✓";
+
+          var label = document.createElement("span");
+          label.textContent = optionText;
+
+          optionBtn.appendChild(marker);
+          optionBtn.appendChild(label);
+
+          optionBtn.addEventListener("click", function () {
+            answers[item.key] = optionText;
+            renderQuestion();
+          });
+
+          optionsWrap.appendChild(optionBtn);
+        });
+      }
+
+      function finishSurvey() {
+        document.body.setAttribute("data-answers", JSON.stringify(answers));
+        setScreen("thanks");
+      }
+
+      startBtn.addEventListener("click", function () {
+        setScreen("survey");
+        renderQuestion();
+      });
+
+      backBtn.addEventListener("click", function () {
+        if (currentIndex === 0) return;
+        currentIndex -= 1;
+        renderQuestion();
+      });
+
+      nextBtn.addEventListener("click", function () {
+        var key = questions[currentIndex].key;
+        if (!answers[key]) return;
+
+        if (currentIndex < questions.length - 1) {
+          currentIndex += 1;
+          renderQuestion();
+          return;
+        }
+
+        nextBtn.disabled = true;
+        nextBtn.textContent = "Enviando...";
+        setTimeout(finishSurvey, 550);
+      });
+
+      setScreen("survey");
+      renderQuestion();
+    })();
+  </script>
+</body>
+</html>
